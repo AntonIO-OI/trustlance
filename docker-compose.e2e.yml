@@ -4,7 +4,7 @@ services:
     build:
       context: .
       target: app
-      dockerfile: Dockerfile.e2e
+      dockerfile: Dockerfile
     volumes:
       - .:/usr/src/app
       - /usr/src/app/node_modules
