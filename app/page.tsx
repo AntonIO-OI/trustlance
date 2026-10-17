@@ -1,101 +1,247 @@
-import Image from "next/image";
+"use client";
+
+import { useEffect, useState } from 'react';
+import Header from './components/Header';
+import Footer from './components/Footer';
 
 export default function Home() {
-  return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+  const [showScroll, setShowScroll] = useState(false);
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  const handleScroll = () => {
+    if (window.scrollY > 300) {
+      setShowScroll(true);
+    } else {
+      setShowScroll(false);
+    }
+  };
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  useEffect(() => {
+    window.addEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-gray-50 flex flex-col">
+      <Header />
+
+      <main className="flex-grow flex flex-col items-center justify-center text-center px-4 sm:px-6 py-8 sm:py-12 bg-gradient-to-b from-gray-50 to-white">
+        <h2 className="text-4xl lg:text-5xl font-extrabold text-gray-800 leading-tight max-w-4xl mt-16 sm:mt-22 mb-4 sm:mb-6">
+          Revolutionizing Payments with{' '}
+          <span className="text-black underline">Ethereum</span>
+        </h2>
+        <p className="text-gray-600 text-lg max-w-2xl mb-8">
+          Welcome to Trustlance, the ultimate freelancing platform powered by
+          Ethereum. Fast, secure, and decentralized transactions redefine how
+          you work and earn.
+        </p>
+        <div className="flex gap-6">
+          <button className="px-8 py-4 bg-black text-white rounded-lg shadow-lg hover:bg-gray-800 transition">
+            Get Started
+          </button>
+          <button className="px-8 py-4 bg-gray-200 text-black rounded-lg shadow-lg hover:bg-gray-300 transition">
+            Learn More
+          </button>
         </div>
       </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
+
+      <section className="py-16 bg-gray-50">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {[
+            {
+              title: 'Low Transaction Fees',
+              description:
+                'Trustlance ensures minimal fees, making your earnings more rewarding.',
+              icon: '💰',
+            },
+            {
+              title: 'Powered by Ethereum',
+              description:
+                'Enjoy secure and decentralized payments for every project.',
+              icon: '⚡',
+            },
+            {
+              title: 'MFA Authentication',
+              description:
+                'Protect your account with advanced security options.',
+              icon: '🔒',
+            },
+            {
+              title: 'Blockchain Technology',
+              description:
+                'Your payments are securely managed using blockchain technology.',
+              icon: '🔗',
+            },
+            {
+              title: '24/7 Support',
+              description:
+                'Our team is available around the clock to assist you with any issues.',
+              icon: '📞',
+            },
+            {
+              title: 'Global Reach',
+              description:
+                'Connect with clients and freelancers from all over the world.',
+              icon: '🌍',
+            },
+            {
+              title: 'User Ratings',
+              description:
+                'Rate and review clients and freelancers to build trust in the community.',
+              icon: '⭐',
+            },
+            {
+              title: 'API Tokens',
+              description:
+                'Easily integrate with Trustlance using secure API tokens.',
+              icon: '🔑',
+            },
+          ].map((feature, idx) => (
+            <div
+              key={idx}
+              className="p-8 bg-gray-100 text-center rounded-lg shadow-lg transform transition hover:scale-105"
+            >
+              <div className="text-4xl mb-4">{feature.icon}</div>
+              <h3 className="text-xl font-bold mb-3">{feature.title}</h3>
+              <p className="text-gray-600">{feature.description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="py-20 bg-gray-200">
+        <div className="max-w-6xl mx-auto px-6">
+          <h2 className="text-4xl font-bold text-center mb-12">
+            Why Choose Trustlance?
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <div className="text-center">
+              <h3 className="text-2xl font-bold mb-3">Innovative Technology</h3>
+              <p className="text-gray-600">
+                We leverage the latest blockchain technology to ensure your
+                transactions are secure and efficient.
+              </p>
+            </div>
+            <div className="text-center">
+              <h3 className="text-2xl font-bold mb-3">
+                User-Friendly Interface
+              </h3>
+              <p className="text-gray-600">
+                Our platform is designed with you in mind, offering an intuitive
+                and seamless experience.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 bg-gray-100">
+        <div className="max-w-6xl mx-auto px-6">
+          <h2 className="text-4xl font-bold text-center mb-12">
+            How Trustlance Works
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+            {[
+              {
+                step: '1',
+                title: 'Create Your Account',
+                description:
+                  "Sign up and verify your identity to start using Trustlance's services.",
+              },
+              {
+                step: '2',
+                title: 'Connect Your Wallet',
+                description:
+                  'Link your Ethereum wallet to enable secure transactions.',
+              },
+              {
+                step: '3',
+                title: 'Start Working',
+                description:
+                  'Find projects or post your own and begin earning with crypto payments.',
+              },
+            ].map((item, idx) => (
+              <div key={idx} className="text-center">
+                <div className="w-12 h-12 bg-black text-white rounded-full flex items-center justify-center text-xl font-bold mx-auto mb-4">
+                  {item.step}
+                </div>
+                <h3 className="text-xl font-bold mb-3">{item.title}</h3>
+                <p className="text-gray-600">{item.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 bg-white">
+        <div className="max-w-6xl mx-auto px-6">
+          <h2 className="text-4xl font-bold text-center mb-12">
+            What Our Users Say
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              {
+                quote:
+                  'Trustlance has transformed how I receive payments for my freelance work.',
+                author: 'Sarah Johnson',
+                role: 'Digital Designer',
+              },
+              {
+                quote:
+                  'The security and speed of transactions are unmatched. Highly recommended!',
+                author: 'Michael Chen',
+                role: 'Web Developer',
+              },
+              {
+                quote:
+                  'Finally, a platform that understands the needs of modern freelancers.',
+                author: 'Emma Williams',
+                role: 'Content Writer',
+              },
+            ].map((testimonial, idx) => (
+              <div key={idx} className="bg-gray-50 p-8 rounded-lg shadow-lg">
+                <p className="text-gray-600 mb-4">
+                  &quot;{testimonial.quote}&quot;
+                </p>
+                <p className="font-bold">{testimonial.author}</p>
+                <p className="text-gray-500">{testimonial.role}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 bg-black text-white">
+        <div className="max-w-4xl mx-auto text-center px-6">
+          <h2 className="text-4xl font-bold mb-6">
+            Ready to Start Your Journey?
+          </h2>
+          <p className="text-gray-400 mb-8">
+            Join thousands of freelancers who trust Trustlance for secure crypto
+            payments.
+          </p>
+          <button className="px-8 py-4 bg-white text-black rounded-lg shadow-lg hover:bg-gray-200 transition">
+            Get Started Now
+          </button>
+        </div>
+      </section>
+
+      {showScroll && (
+        <button
+          onClick={scrollToTop}
+          className="fixed bottom-4 right-4 bg-black text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:bg-gray-800 transition"
+          aria-label="Scroll to top"
         >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+          ↑
+        </button>
+      )}
+
+      <Footer />
     </div>
   );
 }
