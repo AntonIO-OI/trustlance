@@ -8,6 +8,8 @@ import { Category, User } from '@/app/types/search';
 import { getSearchData } from '@/app/utils/storage';
 import TaskCreationForm from '@/app/components/task/TaskCreationForm';
 import { AlertCircle, X as XIcon } from 'lucide-react';
+import { getUser } from '@/app/data/mockUsers';
+import ChatModal from '@/app/components/ChatModal';
 
 export default function CreateTaskPage() {
   const [categories, setCategories] = useState<Category[]>([]);
@@ -23,7 +25,7 @@ export default function CreateTaskPage() {
       return;
     }
     
-    const user = JSON.parse(localStorage.getItem('user') || '{}');
+    const user = getUser(Number(userId));
     if (!user) {
       router.push('/login');
       return;
@@ -114,6 +116,7 @@ export default function CreateTaskPage() {
           </div>
         </div>
       )}
+      <ChatModal />
     </div>
   );
 } 
