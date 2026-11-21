@@ -9,6 +9,7 @@ export const databaseConfig: TypeOrmModuleOptions = {
   type: 'postgres',
   url: config.databaseUrl,
   entities: [path.resolve(__dirname, '../**/*.entity.{t,j}s')],
+  migrations: [path.resolve(__dirname, '../migrations/*.{ts,js}')],
   logging: nodeEnv === NodeEnvTypes.DEVELOPMENT,
-  synchronize: nodeEnv !== NodeEnvTypes.PRODUCTION,
+  synchronize: false,
 };
