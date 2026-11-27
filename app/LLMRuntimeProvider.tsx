@@ -14,6 +14,26 @@ const TrustlanceModelAdapter: ChatModelAdapter = {
         ? document.body.innerText.slice(0, 3000)
         : '';
 
+    const formattedMessages = [
+      {
+        role: 'system',
+        content: `You are the Trustlance platform assistant. Help users with tasks, categories, freelancing, and Ethereum payments. Current page context: ${bodyText}`,
+      },
+      ...messages
+        .filter((m) => m.role === 'user' || m.role === 'assistant')
+        .map((m) => ({
+          role: m.role,
+          content:
+            m.role === 'user'
+              ? typeof m.content === 'string'
+                ? m.content
+                : (m.content as any[]).map((c: any) => c.text || '').join('')
+              : typeof m.content === 'string'
+                ? m.content
+                : (m.content as any[])[0]?.text || '',
+        })),
+    ];
+
     const response = await fetch(
       'https://api.groq.com/openai/v1/chat/completions',
       {
@@ -23,23 +43,8 @@ const TrustlanceModelAdapter: ChatModelAdapter = {
           Authorization: `Bearer ${process.env.NEXT_PUBLIC_GROQ_API_KEY}`,
         },
         body: JSON.stringify({
-          model: 'llama3-8b-8192',
-          system: `You are the Trustlance platform assistant. Help users with tasks, categories, freelancing, and Ethereum payments. Current page context: ${bodyText}`,
-          messages: messages
-            .filter((m) => m.role === 'user' || m.role === 'assistant')
-            .map((m) => ({
-              role: m.role,
-              content:
-                m.role === 'user'
-                  ? typeof m.content === 'string'
-                    ? m.content
-                    : (m.content as any[])
-                        .map((c: any) => c.text || '')
-                        .join('')
-                  : typeof m.content === 'string'
-                    ? m.content
-                    : (m.content as any[])[0]?.text || '',
-            })),
+          model: 'meta-llama/llama-4-scout-17b-16e-instruct',
+          messages: formattedMessages,
         }),
         signal: abortSignal,
       },
