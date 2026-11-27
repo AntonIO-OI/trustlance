@@ -5,7 +5,7 @@ services:
       context: .
       target: app
       dockerfile: Dockerfile
-    command: "npm run migration:run && npm run start"
+    command: "npm run start:dev"
     networks:
       - trustlance-network
     ports:
@@ -17,7 +17,7 @@ services:
       - PORT=${APP_PORT:-3500}
       - DATABASE_URL=postgres://postgres:postgres@db:5432/postgres
       - REDIS_URL=redis://redis:6379
-      - NODE_ENV=ci
+      - NODE_ENV=${NODE_END:-ci}
     depends_on:
       - redis
       - db
