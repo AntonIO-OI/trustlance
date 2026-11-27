@@ -9,7 +9,7 @@ import { NodeEnvTypes } from '../common/enums';
 
 const readKeyFile = (fileName: string): string => {
   return fs.readFileSync(
-    path.join(__dirname, '../../../keys', fileName),
+    path.join(__dirname, '../../keys', fileName),
     'utf8',
   );
 };
