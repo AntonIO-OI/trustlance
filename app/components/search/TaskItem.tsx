@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Task } from '../../lib/api/tasks';
+import EthPriceTag from '../EthPriceTag';
 
 interface TaskItemProps {
   task: Task;
@@ -68,9 +69,7 @@ export default function TaskItem({ task }: TaskItemProps) {
         <p className="text-gray-600 mb-4 line-clamp-2">{task.content}</p>
         <div className="flex justify-between items-center text-sm">
           <span className="text-gray-500">Due: {dueDate}</span>
-          <span className="font-semibold text-gray-800">
-            {task.price} {task.currency || 'ETH'}
-          </span>
+          <EthPriceTag eth={task.price} className="text-gray-800" />
         </div>
       </div>
     </Link>

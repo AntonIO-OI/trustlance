@@ -4,9 +4,9 @@ import { useEffect, useState } from 'react';
 import { tasksApi } from '../../lib/api/tasks';
 
 interface Stats {
-  createdTopics: number;
-  takenTasks: number;
-  completedTasks: number;
+  created: number;
+  active: number;
+  completed: number;
 }
 
 function StatItem({ label, value }: { label: string; value: number }) {
@@ -19,36 +19,15 @@ function StatItem({ label, value }: { label: string; value: number }) {
 }
 
 export default function ProfileStats({ userId }: { userId: string }) {
-  const [stats, setStats] = useState<Stats>({
-    createdTopics: 0,
-    takenTasks: 0,
-    completedTasks: 0,
-  });
+  const [stats, setStats] = useState<Stats>({ created: 0, active: 0, completed: 0 });
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     if (!userId) return;
-
-    const loadStats = async () => {
-      const [createdRes, takenRes, completedRes] = await Promise.all([
-        tasksApi.listTasks({ authorId: userId, limit: 1 }),
-        tasksApi.listTasks({ performerId: userId, limit: 1 }),
-        tasksApi.listTasks({
-          performerId: userId,
-          status: 'completed',
-          limit: 1,
-        }),
-      ]);
-
-      const createdTopics = createdRes.data?.total ?? 0;
-      const takenTasks = takenRes.data?.total ?? 0;
-      const completedTasks = completedRes.data?.total ?? 0;
-
-      setStats({ createdTopics, takenTasks, completedTasks });
+    tasksApi.getMyStats().then((res) => {
+      if (res.data) setStats(res.data);
       setIsLoading(false);
-    };
-
-    loadStats();
+    });
   }, [userId]);
 
   if (isLoading) {
@@ -63,9 +42,9 @@ export default function ProfileStats({ userId }: { userId: string }) {
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-      <StatItem label="Created Topics" value={stats.createdTopics} />
-      <StatItem label="Tasks Taken" value={stats.takenTasks} />
-      <StatItem label="Completed Tasks" value={stats.completedTasks} />
+      <StatItem label="Tasks Created" value={stats.created} />
+      <StatItem label="Tasks Taken" value={stats.active} />
+      <StatItem label="Tasks Completed" value={stats.completed} />
     </div>
   );
 }

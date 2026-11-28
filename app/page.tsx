@@ -61,10 +61,10 @@ export default function Home() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
+    <div className="min-h-screen flex flex-col bg-gray-50 flex flex-col">
       <Header />
 
-      <main className="flex-grow flex flex-col items-center justify-center text-center px-4 sm:px-6 py-8 sm:py-12 bg-gradient-to-b from-gray-50 to-white">
+      <main className="flex-1 flex-grow flex flex-col items-center justify-center text-center px-4 sm:px-6 py-8 sm:py-12 bg-gradient-to-b from-gray-50 to-white">
         <h2 className="text-4xl lg:text-5xl font-extrabold text-gray-800 leading-tight max-w-4xl mt-16 mb-4">
           Revolutionizing Payments with{' '}
           <span className="text-black underline">Ethereum</span>

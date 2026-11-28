@@ -95,7 +95,7 @@ export default function CreateCategoryPage() {
   const rootId = categoriesApi.getRootId(categories);
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen flex flex-col bg-gray-50">
       <Header />
       {toast.message && (
         <Toast
@@ -104,7 +104,7 @@ export default function CreateCategoryPage() {
           onClose={() => setToast({ message: '', type: '' })}
         />
       )}
-      <main className="container mx-auto px-4 py-8">
+      <main className="flex-1 container mx-auto px-4 py-8">
         <div className="max-w-3xl mx-auto">
           <h1 className="text-3xl font-bold mb-8">Create New Category</h1>
           <form

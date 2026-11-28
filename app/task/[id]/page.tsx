@@ -67,9 +67,9 @@ export default function TaskPage({
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen flex flex-col bg-gray-50">
         <Header />
-        <main className="container mx-auto px-4 py-8">
+        <main className="flex-1 container mx-auto px-4 py-8">
           <div className="max-w-4xl mx-auto space-y-6 animate-pulse">
             <div className="h-64 bg-white rounded-lg" />
             <div className="h-24 bg-white rounded-lg" />
@@ -82,9 +82,9 @@ export default function TaskPage({
 
   if (!task || !author) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen flex flex-col bg-gray-50">
         <Header />
-        <main className="container mx-auto px-4 py-16">
+        <main className="flex-1 container mx-auto px-4 py-16">
           <div className="max-w-md mx-auto text-center">
             <AlertCircle className="w-16 h-16 text-gray-400 mx-auto mb-4" />
             <h1 className="text-2xl font-bold mb-2">Task Not Found</h1>
@@ -106,9 +106,9 @@ export default function TaskPage({
     : null;
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
+    <div className="min-h-screen flex flex-col bg-gray-50 flex flex-col">
       <Header />
-      <main className="container mx-auto px-4 py-8 flex-grow">
+      <main className="flex-1 container mx-auto px-4 py-8 flex-grow">
         <div className="max-w-4xl mx-auto">
           <TaskDetail
             task={task}

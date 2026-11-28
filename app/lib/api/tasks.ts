@@ -160,6 +160,10 @@ export const tasksApi = {
     });
   },
 
+  async getMyStats() {
+    return apiClient.get<{ created: number; active: number; completed: number }>('/v1/tasks/my-stats');
+  },
+
   async getPublicUser(userId: string) {
     return apiClient.get<PublicUser>(`/v1/u/${userId}/public`);
   },

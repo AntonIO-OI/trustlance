@@ -1,16 +1,30 @@
 'use client';
 
-import React, { createContext, useContext, useEffect, useRef, useCallback } from 'react';
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useCallback,
+} from 'react';
 import { API_BASE_URL } from '../constants/api';
 
-const WS_URL = process.env.NEXT_PUBLIC_MAIN_WS_URL || 'ws://localhost:3501/chat-ws';
+const WS_URL =
+  process.env.NEXT_PUBLIC_MAIN_WS_URL || 'ws://localhost:3501/chat-ws';
 
 export interface NewMessageEvent {
-  id: string; from: string; to: string;
-  message: string; postedAt: string;
-  readAt: string | null; fromUsername: string;
+  id: string;
+  from: string;
+  to: string;
+  message: string;
+  postedAt: string;
+  readAt: string | null;
+  fromUsername: string;
 }
-export interface ChatUpdatedEvent { contactId: string; lastMessage: string; }
+export interface ChatUpdatedEvent {
+  contactId: string;
+  lastMessage: string;
+}
 
 type NML = (d: NewMessageEvent) => void;
 type CUL = (d: ChatUpdatedEvent) => void;
@@ -27,7 +41,6 @@ export function ChatSSEProvider({ children }: { children: React.ReactNode }) {
   const chatUpd = useRef<Set<CUL>>(new Set());
 
   useEffect(() => {
-    // Each effect instance has its own local state — Strict Mode safe
     let ws: WebSocket | null = null;
     let timer: ReturnType<typeof setTimeout> | null = null;
     let dead = false;
@@ -35,12 +48,16 @@ export function ChatSSEProvider({ children }: { children: React.ReactNode }) {
     async function connect() {
       if (dead || ws) return;
 
-      // 1. Get one-time token from KrakenD (has JWT auth)
       let token: string;
       try {
-        const res = await fetch(`${API_BASE_URL}/v1/chat/ws-token`, { credentials: 'include' });
+        const res = await fetch(`${API_BASE_URL}/v1/chat/ws-token`, {
+          credentials: 'include',
+        });
         if (dead) return;
-        if (!res.ok) { timer = setTimeout(connect, 8000); return; }
+        if (!res.ok) {
+          timer = setTimeout(connect, 8000);
+          return;
+        }
         token = ((await res.json()) as { token: string }).token;
         if (dead) return;
       } catch {
@@ -48,19 +65,24 @@ export function ChatSSEProvider({ children }: { children: React.ReactNode }) {
         return;
       }
 
-      // 2. Connect directly to main-service (bypasses KrakenD)
       ws = new WebSocket(WS_URL);
 
-      ws.onopen = () => ws!.send(JSON.stringify({ event: 'auth', data: { token } }));
+      ws.onopen = () =>
+        ws!.send(JSON.stringify({ event: 'auth', data: { token } }));
 
       ws.onmessage = (e) => {
         try {
-          const msg = JSON.parse(e.data as string) as { type: string; data: unknown };
+          const msg = JSON.parse(e.data as string) as {
+            type: string;
+            data: unknown;
+          };
           if (msg.type === 'new-message')
             newMsg.current.forEach((fn) => fn(msg.data as NewMessageEvent));
           else if (msg.type === 'chat-updated')
             chatUpd.current.forEach((fn) => fn(msg.data as ChatUpdatedEvent));
-        } catch { /* ignore */ }
+        } catch {
+          /* ignore */
+        }
       };
 
       ws.onerror = () => ws?.close();
@@ -91,10 +113,20 @@ export function ChatSSEProvider({ children }: { children: React.ReactNode }) {
     return () => chatUpd.current.delete(fn);
   }, []);
 
-  return React.createElement(ChatSSEContext.Provider, { value: { addNewMessageListener, addChatUpdatedListener } }, children);
+  return React.createElement(
+    ChatSSEContext.Provider,
+    { value: { addNewMessageListener, addChatUpdatedListener } },
+    children,
+  );
 }
 
-export function useChatSSE({ onNewMessage, onChatUpdated }: { onNewMessage?: NML; onChatUpdated?: CUL }) {
+export function useChatSSE({
+  onNewMessage,
+  onChatUpdated,
+}: {
+  onNewMessage?: NML;
+  onChatUpdated?: CUL;
+}) {
   const ctx = useContext(ChatSSEContext);
   const nmRef = useRef(onNewMessage);
   nmRef.current = onNewMessage;
@@ -112,5 +144,4 @@ export function useChatSSE({ onNewMessage, onChatUpdated }: { onNewMessage?: NML
   }, [ctx]);
 }
 
-// Keep these exports for compatibility
 export { ChatSSEContext };

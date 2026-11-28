@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import EthPriceTag from '../EthPriceTag';
 import {
-  Calendar, DollarSign, Star, Clock, ChevronRight, XCircle,
+  Calendar, Star, Clock, ChevronRight, XCircle,
   ArrowRight, CheckCircle, AlertTriangle, ShieldAlert, ExternalLink,
 } from 'lucide-react';
 import Link from 'next/link';
@@ -39,12 +40,47 @@ interface ApplicantRowProps {
 }
 
 function ApplicantRow({ applicantId, onReject, onApprove, isLoading }: ApplicantRowProps) {
+  const [user, setUser] = useState<PublicUser | null>(null);
+
+  useEffect(() => {
+    tasksApi.getPublicUser(applicantId).then((res) => {
+      if (res.data) setUser(res.data);
+    });
+  }, [applicantId]);
+
   return (
-    <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
-      <Link href={`/client/${applicantId}`} className="text-blue-600 hover:underline font-mono text-sm">
-        {applicantId.slice(-8)}…
-      </Link>
-      <div className="flex gap-2">
+    <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg gap-3">
+      {user ? (
+        <Link href={`/client/${applicantId}`} className="flex items-center gap-3 group min-w-0">
+          <div className="w-10 h-10 bg-gray-700 text-white rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0 group-hover:bg-gray-600 transition">
+            {user.username[0].toUpperCase()}
+          </div>
+          <div className="min-w-0">
+            <p className="font-medium text-gray-900 group-hover:text-gray-600 truncate">
+              {user.username}
+            </p>
+            <div className="flex items-center gap-3 text-xs text-gray-500">
+              <span className="flex items-center gap-1">
+                <Star className="w-3 h-3 text-yellow-400" />
+                {user.rating.toFixed(1)}
+              </span>
+              <span className="flex items-center gap-1">
+                <Clock className="w-3 h-3" />
+                Since {new Date(user.joinedDate).getFullYear()}
+              </span>
+            </div>
+          </div>
+        </Link>
+      ) : (
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 bg-gray-200 rounded-full animate-pulse flex-shrink-0" />
+          <div className="space-y-1">
+            <div className="h-3.5 w-24 bg-gray-200 rounded animate-pulse" />
+            <div className="h-3 w-16 bg-gray-200 rounded animate-pulse" />
+          </div>
+        </div>
+      )}
+      <div className="flex gap-2 flex-shrink-0">
         <button
           onClick={() => onReject(applicantId)}
           disabled={isLoading}
@@ -371,10 +407,11 @@ export default function TaskDetail({ task, author, currentUser, onTaskUpdate }: 
 
         <div className="flex flex-wrap gap-4 items-center mb-6">
           <div className="flex items-center gap-2 bg-gray-100 px-3 py-1.5 rounded-full">
-            <DollarSign className="w-5 h-5 text-green-600" />
-            <span className="font-semibold text-lg">
-              {task.price} {task.currency}
-            </span>
+            {/* Ethereum diamond icon */}
+            <svg viewBox="0 0 24 24" className="w-5 h-5 text-indigo-500 fill-current" aria-hidden="true">
+              <path d="M12 1.75 3.75 12.25 12 16.75l8.25-4.5L12 1.75ZM3.75 13.75 12 22.25l8.25-8.5L12 18.25l-8.25-4.5Z" />
+            </svg>
+            <EthPriceTag eth={task.price} className="text-lg" />
           </div>
           <div className="flex items-center gap-2 text-gray-600">
             <Calendar className="w-5 h-5" />

@@ -36,7 +36,7 @@ function ConfirmEmailContent() {
   }, [userId, code, router]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
+    <div className="min-h-screen flex flex-col flex items-center justify-center bg-gray-50">
       <div className="bg-white p-8 rounded-lg shadow-sm border border-gray-100 max-w-md w-full text-center">
         {status === 'confirming' && (
           <>
@@ -81,7 +81,7 @@ export default function ConfirmEmail() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center">
+        <div className="min-h-screen flex flex-col flex items-center justify-center">
           Loading...
         </div>
       }

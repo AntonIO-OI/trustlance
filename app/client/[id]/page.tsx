@@ -103,9 +103,9 @@ export default function ClientPage({
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen flex flex-col bg-gray-50">
         <Header />
-        <main className="container mx-auto px-4 py-8">
+        <main className="flex-1 container mx-auto px-4 py-8">
           <div className="max-w-4xl mx-auto space-y-6 animate-pulse">
             <div className="h-64 bg-white rounded-lg" />
             <div className="h-32 bg-white rounded-lg" />
@@ -118,9 +118,9 @@ export default function ClientPage({
 
   if (!client) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen flex flex-col bg-gray-50">
         <Header />
-        <main className="container mx-auto px-4 py-16">
+        <main className="flex-1 container mx-auto px-4 py-16">
           <div className="max-w-md mx-auto text-center">
             <h1 className="text-2xl font-bold mb-2">Client Not Found</h1>
             <a
@@ -137,7 +137,7 @@ export default function ClientPage({
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen flex flex-col bg-gray-50">
       <Header />
       {toast.message && (
         <Toast
@@ -155,7 +155,7 @@ export default function ClientPage({
           readonly={false}
         />
       )}
-      <main className="container mx-auto px-4 py-8">
+      <main className="flex-1 container mx-auto px-4 py-8">
         <div className="max-w-4xl mx-auto space-y-8">
           {/* Profile Header */}
           <div className="bg-white rounded-lg shadow-sm border border-gray-100 p-8">

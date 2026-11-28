@@ -126,9 +126,9 @@ export default function Search() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex flex-col bg-gray-50">
+      <div className="min-h-screen flex flex-col flex flex-col bg-gray-50">
         <Header />
-        <main className="flex-grow container mx-auto px-6 py-12">
+        <main className="flex-1 flex-grow container mx-auto px-6 py-12">
           <LoadingState />
         </main>
         <Footer />
@@ -137,9 +137,9 @@ export default function Search() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-gray-50">
+    <div className="min-h-screen flex flex-col flex flex-col bg-gray-50">
       <Header />
-      <main className="flex-grow container mx-auto px-6 py-12">
+      <main className="flex-1 flex-grow container mx-auto px-6 py-12">
         <div className="max-w-7xl mx-auto">
           <div className="mb-6">
             <SearchBar

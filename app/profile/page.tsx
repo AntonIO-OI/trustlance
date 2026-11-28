@@ -78,7 +78,7 @@ export default function Profile() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-screen flex flex-col flex items-center justify-center">
         <div className="animate-pulse text-gray-400">Loading profile...</div>
       </div>
     );
@@ -87,9 +87,9 @@ export default function Profile() {
   if (!isAuthenticated || !user || !userId) return null;
 
   return (
-    <div className="min-h-screen flex flex-col bg-gray-50">
+    <div className="min-h-screen flex flex-col flex flex-col bg-gray-50">
       <Header />
-      <main className="flex-grow container mx-auto px-6 py-12">
+      <main className="flex-1 flex-grow container mx-auto px-6 py-12">
         <div className="max-w-4xl mx-auto space-y-8">
           <ProfileSection>
             <ProfileHeader

@@ -46,9 +46,9 @@ export default function CategoryPage({
 
   if (isLoading || !category) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen flex flex-col bg-gray-50">
         <Header />
-        <main className="container mx-auto px-4 py-8">
+        <main className="flex-1 container mx-auto px-4 py-8">
           <div className="animate-pulse h-64 bg-white rounded-lg" />
         </main>
         <Footer />
@@ -63,9 +63,9 @@ export default function CategoryPage({
   const displayTitle = isRoot ? ROOT_DISPLAY_NAME : category.title;
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen flex flex-col bg-gray-50">
       <Header />
-      <main className="container mx-auto px-4 py-8">
+      <main className="flex-1 container mx-auto px-4 py-8">
         <div className="max-w-4xl mx-auto">
           <CategoryHeader
             category={{ ...category, title: displayTitle }}

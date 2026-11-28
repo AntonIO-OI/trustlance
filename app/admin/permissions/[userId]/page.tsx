@@ -535,9 +535,9 @@ export default function UserPermissionsPage({
 
   if (isLoadingUser) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen flex flex-col bg-gray-50">
         <Header />
-        <main className="container mx-auto px-4 py-8">
+        <main className="flex-1 container mx-auto px-4 py-8">
           <div className="max-w-5xl mx-auto animate-pulse">
             <div className="h-40 bg-white rounded-xl mb-6" />
             <div className="h-96 bg-white rounded-xl" />
@@ -550,9 +550,9 @@ export default function UserPermissionsPage({
 
   if (!targetUser) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen flex flex-col bg-gray-50">
         <Header />
-        <main className="container mx-auto px-4 py-16 text-center">
+        <main className="flex-1 container mx-auto px-4 py-16 text-center">
           <h1 className="text-2xl font-bold mb-4">User Not Found</h1>
           <button
             onClick={() => router.back()}
@@ -583,7 +583,7 @@ export default function UserPermissionsPage({
   const displayCategories = categories.filter((c) => c.id !== rootId);
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
+    <div className="min-h-screen flex flex-col bg-gray-50 flex flex-col">
       <Header />
       {toast.message && (
         <Toast
@@ -593,7 +593,7 @@ export default function UserPermissionsPage({
         />
       )}
 
-      <main className="flex-grow container mx-auto px-4 py-8">
+      <main className="flex-1 flex-grow container mx-auto px-4 py-8">
         <div className="max-w-5xl mx-auto">
           {/* Back button */}
           <button
