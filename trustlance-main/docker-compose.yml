@@ -1,0 +1,46 @@
+services:
+  main-service:
+    container_name: main-service
+    build:
+      context: .
+      target: app
+      dockerfile: Dockerfile
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+    working_dir: /usr/src/app
+    command: "pnpm start:dev"
+    env_file:
+      - path: .env
+        required: false
+    networks:
+      - trustlance-network
+    ports:
+      - "3501:3501"
+      - "50051:50051"
+    depends_on:
+      - mongo
+
+  mongo:
+    container_name: mongo
+    image: mongo:latest
+    restart: always
+    logging:
+      options:
+        max-size: 1g
+    networks:
+      - trustlance-network
+    ports:
+      - "27017:27017"
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=mongoadmin
+      - MONGO_INITDB_ROOT_PASSWORD=mongoadmin
+    volumes:
+      - mongo-data:/data/db
+
+networks:
+  trustlance-network:
+    external: true
+
+volumes:
+  mongo-data:
