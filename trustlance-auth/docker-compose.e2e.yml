@@ -1,0 +1,48 @@
+services:
+  app:
+    container_name: app
+    build:
+      context: .
+      target: app
+      dockerfile: Dockerfile
+    command: "npx nest start"
+    env_file: .env
+    networks:
+      - trustlance-network
+    ports:
+      - "${APP_PORT:-3500}:${APP_PORT:-3500}"
+    environment:
+      - PORT=${APP_PORT:-3500}
+      - DATABASE_URL=postgres://postgres:postgres@db:5432/postgres
+      - REDIS_URL=redis://redis:6379
+      - NODE_ENV=ci
+      - GRPC_SERVER_URL=main-service:50051
+      - OTLP_COLLECTOR_URL=http://jaeger:4317
+    depends_on:
+      - redis
+      - db
+
+  redis:
+    container_name: redis
+    image: redis:latest
+    command: ["redis-server", "--loglevel", "warning"]
+    networks:
+      - trustlance-network
+
+  db:
+    container_name: db
+    image: postgres:latest
+    attach: false
+    networks:
+      - trustlance-network
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      PG_DATA: /var/lib/postgresql/data
+
+networks:
+  trustlance-network:
+    external: ${NETWORK_EXTERNAL:-false}
