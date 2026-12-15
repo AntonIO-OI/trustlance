@@ -1,0 +1,84 @@
+{
+  "prefix": "categories",
+  "host": ["http://main-service:3501"],
+  "versioning": true,
+  "verify_api_tokens": true,
+  "claims_propagation": false,
+  "endpoints": [
+    {
+      "path": "",
+      "method": "GET",
+      "input_query_strings": [
+        "page",
+        "limit",
+        "categoryId",
+        "search",
+        "minPrice",
+        "maxPrice",
+        "fromDate",
+        "toDate",
+        "sortBy",
+        "sortDir",
+        "authorId",
+        "performerId",
+        "status"
+      ],
+      "router_headers": ["Content-Type", "Cookie", "Authorization"],
+      "backend_headers": ["Content-Type"]
+    },
+    {
+      "path": "",
+      "method": "POST",
+      "auth": true,
+      "api_tokens": true
+    },
+    {
+      "path": "{categoryId}",
+      "method": "GET",
+      "router_headers": ["Content-Type", "Cookie", "Authorization"],
+      "backend_headers": ["Content-Type"]
+    },
+    {
+      "path": "{categoryId}",
+      "method": "PUT",
+      "auth": true,
+      "api_tokens": true
+    },
+    {
+      "path": "{categoryId}",
+      "method": "DELETE",
+      "auth": true,
+      "api_tokens": true
+    },
+    {
+      "path": "{categoryId}/info",
+      "method": "GET",
+      "router_headers": ["Content-Type", "Cookie", "Authorization"],
+      "backend_headers": ["Content-Type"]
+    },
+    {
+      "path": "{categoryId}/permissions",
+      "method": "GET",
+      "router_headers": ["Content-Type", "Cookie", "Authorization"],
+      "backend_headers": ["Content-Type"]
+    },
+    {
+      "path": "{categoryId}/pin",
+      "method": "PUT",
+      "auth": true,
+      "api_tokens": true
+    },
+    {
+      "path": "{categoryId}/unpin",
+      "method": "PUT",
+      "auth": true,
+      "api_tokens": true
+    },
+    {
+      "path": "{categoryId}/restore",
+      "method": "POST",
+      "auth": true,
+      "api_tokens": true
+    }
+  ]
+}

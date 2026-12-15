@@ -1,0 +1,18 @@
+{
+  "endpoints": [
+    {
+      "path": "/auth/signup",
+      "method": "POST"
+    },
+    {
+      "path": "/auth/sign",
+      "method": "POST",
+      "bypasses": 1,
+      "ttl": 600
+    },
+    {
+      "path": "/auth/lost-password/send-email",
+      "method": "POST"
+    }
+  ]
+}
