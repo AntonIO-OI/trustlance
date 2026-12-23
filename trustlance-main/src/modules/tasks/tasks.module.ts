@@ -5,10 +5,12 @@ import { TaskService } from './task.service';
 import { TaskController } from './task.controller';
 import { Collections } from '../../common/enums';
 import { UserSchema, UserCategoryPermissionsSchema } from '../users/schemas';
+import { UsersModule } from '../users';
 import { CategorySchema } from '../categories/schemas';
 
 @Module({
   imports: [
+    UsersModule,
     MongooseModule.forFeature([
       { name: Collections.TASKS, schema: TaskSchema },
       { name: Collections.USERS, schema: UserSchema },

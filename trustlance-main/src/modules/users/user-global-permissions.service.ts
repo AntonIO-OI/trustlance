@@ -35,6 +35,18 @@ export class UserGlobalPermissionService {
     return result.globalPermissions;
   }
 
+  /** An admin is a user with at least one global permission. */
+  async isAdmin(userId: string): Promise<boolean> {
+    const admin = await this.userModel.exists({
+      _id: userId,
+      isDeleted: false,
+      isBanned: false,
+      'globalPermissions.permissions.0': { $exists: true },
+    });
+
+    return admin !== null;
+  }
+
   async getIfAllowed(
     userId: string,
     getById: string,

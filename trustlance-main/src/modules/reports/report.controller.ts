@@ -8,6 +8,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { ReportService } from './report.service';
+import { AdminGuard } from '../users';
 import { AuthorizedGuard } from '../../common/guards';
 import { AllowedLimits, CurrentUserId } from '../../common/decorators';
 import { TokenLimits } from '../../common/enums';
@@ -38,14 +39,14 @@ export class ReportController {
   }
 
   @Get('/reports')
-  @UseGuards(AuthorizedGuard)
+  @UseGuards(AuthorizedGuard, AdminGuard)
   @AllowedLimits([TokenLimits.DEFAULT, TokenLimits.ROOT])
   async getReports() {
     return this.reportService.getReports();
   }
 
   @Put('/reports/:reportId/status')
-  @UseGuards(AuthorizedGuard)
+  @UseGuards(AuthorizedGuard, AdminGuard)
   @AllowedLimits([TokenLimits.DEFAULT, TokenLimits.ROOT])
   async updateReportStatus(
     @Param('reportId', ValidateMongoId) reportId: string,

@@ -1,15 +1,15 @@
 import {
   Body, Controller, Delete, Get, HttpCode,
-  Param, Post, Put, Query, Request, UseGuards,
+  Param, Post, Put, Query, UseGuards,
 } from '@nestjs/common';
 import { TaskService } from './task.service';
+import { AdminGuard, UserGlobalPermissionService } from '../users';
 import { CreateTaskDto } from './dtos/create-task.dto';
 import { EditTaskDto } from './dtos/edit-task.dto';
 import { AuthorizedGuard } from '../../common/guards';
 import {
   AllowedLimits, CurrentUserId, OptionalAuthorization,
 } from '../../common/decorators';
-import { AuthorizedRequest } from '../../common/interfaces';
 import { TokenLimits } from '../../common/enums';
 import { ValidateMongoId } from '../../common/pipes';
 import { IsBoolean, IsNumber, IsOptional, IsString, Min } from 'class-validator';
@@ -44,14 +44,10 @@ class ResolveDisputeDto {
 
 @Controller({ path: 'tasks', version: '1' })
 export class TaskController {
-  constructor(private readonly taskService: TaskService) { }
-
-  private isAdmin(req: AuthorizedRequest): boolean {
-    return (
-      req.auth?.limits === TokenLimits.ROOT ||
-      req.auth?.limits === TokenLimits.BANNED_ROOT
-    );
-  }
+  constructor(
+    private readonly taskService: TaskService,
+    private readonly userGlobalPermissionService: UserGlobalPermissionService,
+  ) { }
 
   @Get()
   @OptionalAuthorization()
@@ -111,9 +107,9 @@ export class TaskController {
   async deleteTask(
     @Param('id', ValidateMongoId) id: string,
     @CurrentUserId() userId: string,
-    @Request() req: AuthorizedRequest,
   ) {
-    await this.taskService.deleteTask(id, userId, this.isAdmin(req));
+    const isAdmin = await this.userGlobalPermissionService.isAdmin(userId);
+    await this.taskService.deleteTask(id, userId, isAdmin);
   }
 
   @Post('/:id/apply')
@@ -180,7 +176,7 @@ export class TaskController {
   }
 
   @Post('/:id/discard-freelancer')
-  @UseGuards(AuthorizedGuard)
+  @UseGuards(AuthorizedGuard, AdminGuard)
   @AllowedLimits([TokenLimits.DEFAULT, TokenLimits.ROOT])
   async discardFreelancer(
     @Param('id', ValidateMongoId) id: string,
@@ -206,14 +202,14 @@ export class TaskController {
   async raiseDispute(
     @Param('id', ValidateMongoId) id: string,
     @CurrentUserId() userId: string,
-    @Request() req: AuthorizedRequest,
     @Body() _dto: RaiseDisputeDto,
   ) {
-    return this.taskService.raiseDispute(id, userId, this.isAdmin(req));
+    const isAdmin = await this.userGlobalPermissionService.isAdmin(userId);
+    return this.taskService.raiseDispute(id, userId, isAdmin);
   }
 
   @Post('/:id/resolve-dispute')
-  @UseGuards(AuthorizedGuard)
+  @UseGuards(AuthorizedGuard, AdminGuard)
   @AllowedLimits([TokenLimits.DEFAULT, TokenLimits.ROOT])
   async resolveDispute(
     @Param('id', ValidateMongoId) id: string,

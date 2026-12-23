@@ -40,6 +40,11 @@ import { UserCategoryPermissionsController } from './user-category-permissions.c
     UserGlobalPermissionsController,
     UserCategoryPermissionsController,
   ],
-  exports: [UserService, UserCategoryPermissionsService, SystemUserIdProvider],
+  exports: [
+    UserService,
+    UserCategoryPermissionsService,
+    UserGlobalPermissionService,
+    SystemUserIdProvider,
+  ],
 })
 export class UsersModule {}
