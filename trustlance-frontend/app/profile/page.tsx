@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useCallback } from 'react';
+import { useEffect, useCallback, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
@@ -12,6 +12,7 @@ import ProfileActions from '../components/profile/ProfileActions';
 import ChatModal from '../components/ChatModal';
 import WalletSection from '../components/profile/WalletSection';
 import ChatHistory from '../components/ChatHistory';
+import Toast from '../components/Toast';
 import { FolderCog, Shield } from 'lucide-react';
 import { useAuth } from '../lib/hooks/useAuth';
 import { usersApi } from '../lib/api/users';
@@ -37,44 +38,51 @@ export default function Profile() {
     }
   }, [isLoading, isAuthenticated, router]);
 
-  const handleBioEdit = useCallback(
-    async (newBio: string) => {
-      await usersApi.updateBio(newBio);
-      patchUser({ bio: newBio });
+  const [updateError, setUpdateError] = useState('');
+
+  const applyUpdate = useCallback(
+    (res: { error: string | null }, patch: Parameters<typeof patchUser>[0]) => {
+      if (res.error) {
+        setUpdateError(res.error);
+        return;
+      }
+      patchUser(patch);
     },
     [patchUser],
   );
 
-  const handleBioDelete = useCallback(async () => {
-    await usersApi.updateBio('');
-    patchUser({ bio: '' });
-  }, [patchUser]);
+  const handleBioEdit = useCallback(
+    async (bio: string) =>
+      applyUpdate(await usersApi.updateBio(bio), { bio }),
+    [applyUpdate],
+  );
+
+  const handleBioDelete = useCallback(
+    () => handleBioEdit(''),
+    [handleBioEdit],
+  );
 
   const handleLocationEdit = useCallback(
-    async (location: string) => {
-      await usersApi.updateLocation(location);
-      patchUser({ location } as any);
-    },
-    [patchUser],
+    async (location: string) =>
+      applyUpdate(await usersApi.updateLocation(location), { location } as any),
+    [applyUpdate],
   );
 
-  const handleLocationDelete = useCallback(async () => {
-    await usersApi.updateLocation('');
-    patchUser({ location: '' } as any);
-  }, [patchUser]);
+  const handleLocationDelete = useCallback(
+    () => handleLocationEdit(''),
+    [handleLocationEdit],
+  );
 
   const handleIndustryEdit = useCallback(
-    async (industry: string) => {
-      await usersApi.updateIndustry(industry);
-      patchUser({ industry } as any);
-    },
-    [patchUser],
+    async (industry: string) =>
+      applyUpdate(await usersApi.updateIndustry(industry), { industry } as any),
+    [applyUpdate],
   );
 
-  const handleIndustryDelete = useCallback(async () => {
-    await usersApi.updateIndustry('');
-    patchUser({ industry: '' } as any);
-  }, [patchUser]);
+  const handleIndustryDelete = useCallback(
+    () => handleIndustryEdit(''),
+    [handleIndustryEdit],
+  );
 
   if (isLoading) {
     return (
@@ -166,6 +174,13 @@ export default function Profile() {
           )}
         </div>
       </main>
+      {updateError && (
+        <Toast
+          message={updateError}
+          type="error"
+          onClose={() => setUpdateError('')}
+        />
+      )}
       <ChatModal />
       <Footer />
     </div>

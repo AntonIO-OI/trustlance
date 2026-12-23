@@ -57,12 +57,13 @@ export default function WalletSection() {
   );
 
   const saveAddressToBackend = useCallback(async (address: string) => {
-    try {
-      await usersApi.updateEthAddress(address);
-      setAddressSaved(true);
-    } catch {
-      // Non-critical — wallet still works even if storage fails.
-    }
+    const res = await usersApi.updateEthAddress(address);
+    setAddressSaved(!res.error);
+    setError(
+      res.error
+        ? `Wallet connected, but the address was not saved to your profile: ${res.error}`
+        : null,
+    );
   }, []);
 
   const handleAccountsChanged = useCallback(
@@ -119,6 +120,7 @@ export default function WalletSection() {
       if (accounts.length > 0) {
         setAccount(accounts[0]);
         await loadWalletData(accounts[0]);
+        await saveAddressToBackend(accounts[0]);
         window.ethereum.on('accountsChanged', handleAccountsChanged);
       }
     };
@@ -131,7 +133,7 @@ export default function WalletSection() {
         );
       }
     };
-  }, [handleAccountsChanged, loadWalletData]);
+  }, [handleAccountsChanged, loadWalletData, saveAddressToBackend]);
 
   const copyAddress = async () => {
     if (account) {

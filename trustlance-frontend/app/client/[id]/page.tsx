@@ -38,7 +38,8 @@ export default function ClientPage({
 }) {
   const resolvedParams = use(params);
   const router = useRouter();
-  const { userId, isAdmin, isBanned, isAuthenticated } = useAuth();
+  const { userId, isAdmin, isBanned, isAuthenticated, isEmailConfirmed } =
+    useAuth();
   const [client, setClient] = useState<PublicUser | null>(null);
   const [clientTasks, setClientTasks] = useState<Task[]>([]);
   const [totalTasks, setTotalTasks] = useState(0);
@@ -94,6 +95,7 @@ export default function ClientPage({
   const recentTasks = clientTasks.slice(0, PREVIEW_TASKS_COUNT);
   const canChat =
     isAuthenticated &&
+    isEmailConfirmed &&
     userId &&
     userId !== resolvedParams.id &&
     !isBanned &&
