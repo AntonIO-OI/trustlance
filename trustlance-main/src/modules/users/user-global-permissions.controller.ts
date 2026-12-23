@@ -10,7 +10,8 @@ import {
 } from '@nestjs/common';
 import { UserGlobalPermissionService } from './user-global-permissions.service';
 import { AuthorizedGuard, ForbidApiTokensGuard } from '../../common/guards';
-import { CurrentUserId } from '../../common/decorators';
+import { AllowedLimits, CurrentUserId } from '../../common/decorators';
+import { TokenLimits } from '../../common/enums';
 import { ValidateMongoId } from '../../common/pipes';
 import { SetGlobalPermissionsDto, UserGlobalPermissionsDto } from './dtos';
 import { Serialize } from '../../common/interceptors';
@@ -42,6 +43,7 @@ export class UserGlobalPermissionsController {
 
   @Post()
   @UseGuards(ForbidApiTokensGuard)
+  @AllowedLimits([TokenLimits.DEFAULT, TokenLimits.ROOT])
   async set(
     @Param('userId', ValidateMongoId) userId: string,
     @CurrentUserId() currentUserId: string,
@@ -56,6 +58,7 @@ export class UserGlobalPermissionsController {
 
   @Delete()
   @UseGuards(ForbidApiTokensGuard)
+  @AllowedLimits([TokenLimits.DEFAULT, TokenLimits.ROOT])
   @HttpCode(204)
   async delete(
     @Param('userId', ValidateMongoId) userId: string,

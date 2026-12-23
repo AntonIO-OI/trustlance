@@ -39,6 +39,7 @@ export class UserCategoryPermissionsController {
 
   @Post()
   @UseGuards(ForbidApiTokensGuard)
+  @AllowedLimits([TokenLimits.DEFAULT, TokenLimits.ROOT])
   async set(
     @Param('userId', ValidateMongoId) userId: string,
     @Param('categoryId', ValidateMongoId) categoryId: string,
@@ -54,6 +55,7 @@ export class UserCategoryPermissionsController {
 
   @Delete()
   @UseGuards(ForbidApiTokensGuard)
+  @AllowedLimits([TokenLimits.DEFAULT, TokenLimits.ROOT])
   @HttpCode(204)
   async delete(
     @Param('userId', ValidateMongoId) userId: string,

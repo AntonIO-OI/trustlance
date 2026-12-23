@@ -6,7 +6,8 @@ import { UserService } from './user.service';
 import { AuthorizedGuard } from '../../common/guards';
 import { Serialize } from '../../common/interceptors';
 import { UserInfoDto } from './dtos';
-import { CurrentUserId, GrpcRequiredFields } from '../../common/decorators';
+import { AllowedLimits, CurrentUserId, GrpcRequiredFields } from '../../common/decorators';
+import { TokenLimits } from '../../common/enums';
 import {
   Empty, UserIdMsg, SignUpMsg,
   SERVICE_NAME as USER_SERVICE_NAME,
@@ -49,6 +50,7 @@ export class UserController {
 
   @Put('/me/bio')
   @UseGuards(AuthorizedGuard)
+  @AllowedLimits([TokenLimits.DEFAULT, TokenLimits.ROOT])
   @HttpCode(204)
   async updateBio(@CurrentUserId() userId: string, @Body() body: UpdateFieldDto) {
     await this.userService.updateProfileField(userId, 'bio', body.bio ?? '');
@@ -56,6 +58,7 @@ export class UserController {
 
   @Put('/me/location')
   @UseGuards(AuthorizedGuard)
+  @AllowedLimits([TokenLimits.DEFAULT, TokenLimits.ROOT])
   @HttpCode(204)
   async updateLocation(@CurrentUserId() userId: string, @Body() body: UpdateFieldDto) {
     await this.userService.updateProfileField(userId, 'location', body.location ?? '');
@@ -63,6 +66,7 @@ export class UserController {
 
   @Put('/me/industry')
   @UseGuards(AuthorizedGuard)
+  @AllowedLimits([TokenLimits.DEFAULT, TokenLimits.ROOT])
   @HttpCode(204)
   async updateIndustry(@CurrentUserId() userId: string, @Body() body: UpdateFieldDto) {
     await this.userService.updateProfileField(userId, 'industry', body.industry ?? '');
@@ -71,6 +75,7 @@ export class UserController {
   /** Store the connected MetaMask/Ethereum wallet address in the user's profile. */
   @Put('/me/eth-address')
   @UseGuards(AuthorizedGuard)
+  @AllowedLimits([TokenLimits.DEFAULT, TokenLimits.ROOT])
   @HttpCode(204)
   async updateEthAddress(
     @CurrentUserId() userId: string,

@@ -705,7 +705,7 @@ export class CategoryService implements OnModuleInit {
       throw new ConflictException('Already pinned');
     }
 
-    const isActionAllowed = this.isActionAllowed(
+    const isActionAllowed = await this.isActionAllowed(
       category,
       userId,
       CategoryPermissions.PIN,
@@ -748,7 +748,7 @@ export class CategoryService implements OnModuleInit {
       throw new ConflictException('Not pinned');
     }
 
-    const isActionAllowed = this.isActionAllowed(
+    const isActionAllowed = await this.isActionAllowed(
       category,
       userId,
       CategoryPermissions.UNPIN,
@@ -798,7 +798,7 @@ export class CategoryService implements OnModuleInit {
     const categoryLocation = category.location;
     const path = this.getPath(categoryLocation);
 
-    const isActionAllowed = this.isActionAllowed(
+    const isActionAllowed = await this.isActionAllowed(
       category,
       userId,
       CategoryPermissions.RESTORE,

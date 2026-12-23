@@ -49,7 +49,10 @@ export class AuthorizedGuard implements CanActivate {
       userId,
     };
 
-    const allowedLimits = this.reflector.get(AllowedLimits, contextHandler);
+    const allowedLimits = this.reflector.getAllAndOverride(AllowedLimits, [
+      contextHandler,
+      context.getClass(),
+    ]);
 
     if (
       !allowedLimits ||
