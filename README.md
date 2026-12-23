@@ -8,6 +8,7 @@ This monorepo holds the whole system: a Next.js web app, a KrakenD API gateway, 
 
 - [Features](#features)
 - [Architecture](#architecture)
+- [Database Schema](#database-schema)
 - [Escrow](#escrow)
 - [Use-Case Diagrams](#use-case-diagrams)
 - [Requirements](#requirements)
@@ -61,6 +62,10 @@ The diagrams below come from the design stage; notes next to each diagram state 
 
 *Code differences*: `Main Service` does not call the blockchain or Groq—`trustlance-frontend` sends escrow transactions via MetaMask and calls Groq directly from the browser, while `trustlance-main` only persists `contractTxHash` strings in MongoDB. The gRPC direction matches the code: `trustlance-auth` is the gRPC client calling `trustlance-main` (`SignUp`, `BanUser`, `UnbanUser`, `DeleteUser`).
 
+![TrustLance C4 component diagram](docs/images/c4-component.png)
+
+*Code differences*: `trustlance-main` has no LLM controller or service and makes no blockchain calls (both happen in the browser). KrakenD has no WebSocket proxy: the browser connects to the chat gateway directly. The diagram's "Orders" are `tasks` in the code, and it omits the `comments` and `reports` modules and the gRPC link from `trustlance-auth` to `trustlance-main`.
+
 ![TrustLance deployment diagram](docs/images/deployment.png)
 
 *Code differences*: all local/Docker Compose links use plain `HTTP` (no TLS), not `HTTPS`. KrakenD exports Prometheus metrics on port `9091` (scraped by Prometheus) and sends OTLP traces directly to `jaeger:4317`—Prometheus and Jaeger are not connected to each other, and Grafana queries Prometheus (`http://prometheus:9090`). Real-time chat also connects directly from the browser to `trustlance-main` via `ws://localhost:3501/chat-ws`.
@@ -72,6 +77,22 @@ The diagrams below come from the design stage; notes next to each diagram state 
 | [`trustlance-auth`](trustlance-auth) | NestJS 11, Fastify, TypeORM, PostgreSQL, Redis, Nodemailer, `otpauth` | `3500` (Compose; code default `3000`), `5432` (PostgreSQL) | Accounts, RS256 JWT/JWKS, email OTP & TOTP 2FA, API tokens, gRPC client |
 | [`trustlance-main`](trustlance-main) | NestJS 10, Fastify, Mongoose, MongoDB, gRPC, `ws` | `3501` (HTTP + `/chat-ws`), `50051` (gRPC), `27017` (MongoDB) | Tasks, categories, permissions, comments, reports, profiles, chat, gRPC server |
 | [`trustlance-contracts`](trustlance-contracts) | Solidity `^0.8.20`, OpenZeppelin 5, Hardhat 3, ethers v6 | Local Hardhat (`chainId: 31337`) | `TaskEscrow` smart contract and deployment script |
+
+## Database Schema
+
+![TrustLance database schema diagram](docs/images/database-schema.png)
+
+*Code differences*: the diagram shows the original single-database design. The implementation splits the data between the two services:
+
+| Store | Service | Contents |
+| --- | --- | --- |
+| MongoDB | `trustlance-main` | `users`, `categories`, `tasks`, `comments`, `reports`, `messages`, `user_category_permissions`, `user_topic_permissions` |
+| PostgreSQL | `trustlance-auth` | Accounts (password hash, ban, email confirmation and 2FA fields) and API tokens |
+| Redis | `trustlance-auth` | Email codes, password reset tokens and the status of issued tokens |
+
+- `topics` became `tasks`, which also store the applicants, performer, status, rating and escrow transaction hash.
+- Profile fields, contacts, activity counters and global permissions are embedded in `users` instead of having their own collections.
+- The edit and permission history, `topic_reviews`, `topic_actions`, `transactions`, `files`, `notifications` and `user_violations` collections are not implemented.
 
 ## Escrow
 
@@ -322,7 +343,7 @@ GRPC_URL=127.0.0.1:50061 OTLP_COLLECTOR_URL=http://127.0.0.1:4317 pnpm test:e2e
 
 ```text
 trustlance/
-├── docs/images/                 # C4, deployment, and Ukrainian use-case diagrams
+├── docs/images/                 # C4, deployment, database, and Ukrainian use-case diagrams
 ├── trustlance-api-gateway/      # KrakenD templates/settings, Go plugins, jwt-revoker, Prometheus/Grafana/Jaeger
 ├── trustlance-auth/             # NestJS auth & 2FA service (PostgreSQL, Redis, TypeORM, gRPC client)
 ├── trustlance-contracts/        # Solidity TaskEscrow contract and Hardhat 3 deployment script
